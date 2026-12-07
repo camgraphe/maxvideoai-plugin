@@ -1,7 +1,7 @@
 ---
 name: plan
 description: |
-  Plan AI video or image projects with live MaxVideoAI model facts. Use when: AI video or image project planning, model comparison, a video or image budget or pricing estimate, shot list or key-visual list design, or reference strategy, including YouTube Shorts, Reels, TikTok videos, and ads. Turn an open brief into an executable model shortlist and production plan. NOT for: an exact price or exact quote, generation or paid approval, job status or result presentation, or result recovery (use generate), or a text-only rewrite without model or production advice.
+  Plan AI video or image projects with live MaxVideoAI model facts. Use when: AI video or image project planning, model comparison, a video or image budget or pricing estimate, shot list or key-visual list design, or reference strategy, including YouTube Shorts, Reels, TikTok videos, and ads. Also use for planning audio, voice, music or SFX, Character Studio identities and looks, Recast, creator tools, subtitles and Studio editing or export from current capabilities. Turn an open brief into an executable model shortlist and production plan. NOT for: an exact price or exact quote, generation or paid approval, job status or result presentation, or result recovery (use generate), or a text-only rewrite without model or production advice.
 ---
 
 # Plan with MaxVideoAI
@@ -46,7 +46,7 @@ prices. Never present remembered facts as live results.
 4. Respect a model the user already chose. Validate it, but never silently
    substitute it or reopen the choice unless the request is incompatible.
 5. For an open simple request, normally offer three suitable choices with
-   different verified prices. Preserve the user's priorities and exact
+   verified current prices. Preserve the user's priorities and exact
    constraints; fewer compatible choices is honest. Keep labels brief and
    do not infer quality from price or add routine lip-sync caveats. Lead with the
    best executable fit first for creative priorities; include distinct model families
@@ -62,7 +62,7 @@ prices. Never present remembered facts as live results.
   actual imported owned references. It returns up to three compatible prices
   in one read. Preserve reference kinds, roles and combinations, duration,
   resolution and required sound; never relax them to fill three. Disclose
-  returned presets for unspecified settings. Use `recommend_models` for
+  the lowest verified price for each model when resolution is open, including 480p when cheapest. Mention other returned resolution prices under that model. Keep creative order unless the user asks for the cheapest model. Use `recommend_models` for
   additional creative guidance when useful. An estimate is not a quote.
 - **Multi-shot project:** define named proposals, then validate each with
   `calculate_project_budget` using the same intended output and attempt
@@ -73,7 +73,7 @@ prices. Never present remembered facts as live results.
 For requested alternatives, include the original model as `baselineModelId`
 to reprice it with the current scenario. Quote the returned savings and
 currency; disclose different settings when `configurationDiffers` is true.
-When changing resolution or duration, pass the original settings as
+For “make it cheaper”, start with only the current model in `candidateModelIds`. Keep sound, duration and references. Leave the new resolution open if flexible. When changing resolution or duration, pass the original settings as
 `baselineSettings` to reprice the original configuration as well.
 Never assume a Mini variant is cheaper from its name or use an old quote price
 as current comparison evidence. After choice, inspect its exact details and
@@ -142,6 +142,27 @@ reserve a price and does not authorize or create a generation.
 
 Read [project budget planning](references/budget-planning.md) when the user
 needs multi-shot proposals, mixed-model allocation, or attempt planning.
+
+## Audio, characters, tools and Studio
+
+Audio planning starts with `list_audio_capabilities`, including the requested
+voice, music, SFX, ambience, song or soundtrack mode. A missing mode is unavailable
+in that connected environment; do not infer it from the web app or provider.
+`calculate_project_budget` is a video project budget tool and must not be used to
+invent Audio or creator-tool estimates. A selected Audio request goes to
+`generate` for its own exact quote.
+
+Use `list_saved_characters` and `get_saved_character` to distinguish identities
+and their looks before planning reuse or Recast. A new identity or look can use
+`prepare_character_builder` when exposed; its recipe and quote still require a
+separate approval. Generic image generation is not a saved Builder recipe.
+
+Use `list_creator_tools` for profiles and exact returned web destinations. Keep
+web availability separate from direct assistant execution, including in Milo.
+For subtitles or another selected creator operation, continue with `generate`.
+For Studio work, read the saved timeline when its tool is available; a plan,
+saved montage, caption sidecar and rendered MP4 are distinct outcomes. Never
+promise a tool, model, mode or export solely because a sibling is supported.
 
 ## Handoff
 

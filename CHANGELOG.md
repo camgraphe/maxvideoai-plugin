@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.9
+
+- Follow the selected model's live frame and guide requirements. HappyWan and
+  HappyWan Prime support first-frame-only, last-frame-only and two-frame creation,
+  plus additional video guides in compatible source-video modes.
+- Import private references in ordered batches of up to eight files. Keep
+  successful asset IDs in their original positions and retry only failed files.
+  The local file helper accepts upload links from the dedicated OpenAI review origin.
+- Compare verified video prices by resolution when the user leaves that choice
+  open, including the lowest supported price and other available resolutions.
+- Add guidance for audio, Character Studio, Recast, creator tools, subtitles,
+  and saved Studio edits and exports when the connected server exposes them.
+- Refresh the host setup guides, examples and product screenshots. Add the
+  Paper Run production example and illustration.
+
 ## 0.3.8 — 2026-10-18
 
 - Explain native Seedance 2.5 Draft 480p and separately approved 1080p finalization using live workflow fields, prices and owned lifecycle.

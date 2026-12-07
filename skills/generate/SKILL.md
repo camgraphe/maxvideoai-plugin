@@ -1,7 +1,7 @@
 ---
 name: generate
 description: |
-  Generate AI video or image media with MaxVideoAI. Use when: a selected AI video or image request needs an exact price or exact quote, explicit approval of a fresh quote, a generation action, job status, result presentation, or result recovery. Includes animating an image and creating a YouTube Short, Reel, TikTok, or ad from a concrete request. Chain from plan after a model is chosen, or use directly when the request is already concrete. NOT for: open-ended project planning, model comparison, or a budget or pricing estimate before a request is selected (use plan).
+  Generate AI video or image media with MaxVideoAI. Use when: a selected AI video or image request needs an exact price or exact quote, explicit approval of a fresh quote, a generation action, job status, result presentation, or result recovery. Includes animating an image and creating a YouTube Short, Reel, TikTok, or ad from a concrete request. Also use for a selected audio or voice, music or SFX request, Character Studio identity or look creation, Recast, creator tools, subtitles, and a saved Studio edit or export. Chain from plan after a model is chosen, or use directly when the request is already concrete. NOT for: open-ended project planning, model comparison, or a budget or pricing estimate before a request is selected (use plan).
 ---
 
 # Generate with MaxVideoAI
@@ -51,7 +51,7 @@ and settings and explain the remaining blocker without inventing prices.
 
 When the request is concrete but the image/video model is open, first offer
 the compatible priced choices through `compare_generation_prices` as described
-in `plan`. Normally show three brief options at different verified prices,
+in `plan`. With no requested video resolution, use its lowest verified price, including 480p, even for a named model (compare only its ID). Show the resolution and its verified alternatives before preparing the selected settings. Normally show three brief model options,
 fewer when fewer meet the exact requirements. Never reopen an explicitly
 selected model unless the user asks for alternatives.
 
@@ -73,12 +73,12 @@ craft; it is not evidence of current
 MaxVideoAI availability, settings, pricing, or execution. The live contract is
 authoritative for those facts.
 
-For an existing library reference, call `list_media` by image, video, or audio
-kind. For new user-authorized host attachments or an authorized generation
-result with temporary file handles, call `import_reference_files` once with up
-to eight files. Preserve input order and use its returned asset IDs directly;
-do not call `list_media` after a successful direct import. Keep successful IDs
-from a partial batch and retry only the failed files. Never invent a file URL.
+For existing library references, call `list_media` by kind.
+`import_reference_files` uses temporary host file handles for authorized
+attachments or generation results. Send ordered batches of up to eight files
+within the selected mode's live limits. Use returned asset IDs directly in
+original input order. Keep successful IDs and retry only failed files.
+Never invent a file URL.
 
 When the host cannot expose a file handle, call
 `create_reference_upload_link` for the required kind. A compatible UI host can
@@ -164,6 +164,11 @@ that quote and direct the user to the exact returned MaxVideoAI destination.
 Payment stays on MaxVideoAI. The old quote becomes invalid. After the user says
 funding is complete, call `get_account_status`, then `prepare_generation` again,
 show the fresh exact quote, and wait for explicit approval before confirmation.
+
+## Other media workflows
+
+For Audio, Character Studio, Recast, creator tools, subtitles or Studio edit/export,
+read [the selected workflow](references/extended-workflows.md) for discovery, quote and recovery tools.
 
 ## Failure policy
 
